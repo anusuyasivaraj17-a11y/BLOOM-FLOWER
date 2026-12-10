@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BLOOM — The Art of Flowers</title>
+<meta name="claude:search" content="BLOOM is a cinematic flower boutique landing page. Swipe or use arrows to travel through six floral worlds with a petal storm transition, scroll to bloom a rose, browse a horizontal collection and reach an animated footer. Looks like a luxury floral commercial in burgundy, blush, ivory and gold.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;600&display=swap">
+<style>
+:root{--a:#590D22;--b:#A4133C;--c:#FFB3C1;--ivory:#FFF8F1;--gold:#C5A46D;--serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:#12060a;color:var(--ivory);font-family:var(--sans);overflow-x:hidden}
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 55%,var(--b),var(--a) 55%,#12060a);touch-action:pan-y;user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:24px 5vw;z-index:5;font-size:12px;letter-spacing:.25em;text-transform:uppercase}
+nav b{font-family:var(--serif);font-size:26px;letter-spacing:.3em;font-weight:500}
+nav span{opacity:.8}
+.big{position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);font:italic 500 clamp(64px,17vw,250px)/.9 var(--serif);color:var(--c);opacity:.22;text-align:center;width:100%;z-index:1;transition:opacity .4s}
+.stage{position:absolute;left:50%;top:50%;height:76%;aspect-ratio:4/5;margin:0;transform:translate(-50%,-50%);z-index:2;transition:transform .6s cubic-bezier(.6,0,.3,1),opacity .6s}
+.stage svg{width:100%;height:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(1.2deg)}}
+.info{position:absolute;left:5vw;right:5vw;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.info p{max-width:300px;font:italic 500 clamp(20px,3vw,30px)/1.1 var(--serif)}
+.ctl{display:flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.2em}
+.ctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(0,0,0,.2);color:var(--ivory);font-size:18px;cursor:pointer}
+.fade{transition:opacity .35s}
+.bloomsec{height:300vh;position:relative;background:#FFF8F1;color:#792B43}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.pin svg{width:min(70vw,52vh);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.pin h2{position:relative;z-index:2;font:italic 500 clamp(34px,7vw,92px)/1 var(--serif);max-width:12ch;opacity:0;padding:0 5vw;color:#792B43;text-shadow:0 0 30px #FFF8F1,0 0 10px #FFF8F1}
+.gal{height:600vh;background:#12060a}
+.track{display:flex;height:100%;will-change:transform}
+.panel{flex:0 0 100vw;height:100%;position:relative;display:grid;place-items:center;overflow:hidden}
+.panel svg{height:62%;position:relative;z-index:2}
+.panel h3{position:absolute;bottom:12%;left:6vw;z-index:3;font:italic 500 clamp(38px,8vw,110px)/1 var(--serif)}
+.panel small{position:absolute;top:16%;left:6vw;z-index:3;letter-spacing:.3em;font-size:12px}
+.panel i{position:absolute;right:6vw;top:16%;z-index:3;font:italic 500 22px var(--serif);max-width:200px;text-align:right}
+.gh{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;z-index:6;font:italic 500 clamp(22px,3.4vw,40px) var(--serif);color:var(--gold)}
+footer{min-height:90vh;background:linear-gradient(#12060a,#590D22);display:grid;place-items:center;text-align:center;padding:12vh 5vw;position:relative;overflow:hidden}
+footer h2{font:italic 500 clamp(90px,26vw,380px)/.85 var(--serif);color:var(--c);opacity:0;transform:translateY(60px);transition:1.4s}
+footer.in h2{opacity:1;transform:none}
+footer p{font:italic 500 clamp(20px,3vw,34px) var(--serif);color:var(--gold);margin-top:24px}
+footer small{display:block;margin-top:40px;letter-spacing:.25em;font-size:11px;opacity:.7;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.stage svg{animation:none}.stage{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+<nav><b>BLOOM</b><span>Collections · Story · Gifting</span></nav>
+<div class="big fade" id="big"></div>
+<div class="stage" id="stage"></div>
+<canvas id="cv"></canvas>
+<div class="info"><p class="fade" id="tag"></p><div class="ctl"><button id="pv" aria-label="Previous">←</button><span id="cnt">01 / 06</span><button id="nx" aria-label="Next">→</button></div></div>
+</section>
+
+<section class="bloomsec" id="bs"><div class="pin"><svg id="rose" viewBox="0 0 400 400"></svg><h2 id="bt">Beautiful things take time to bloom.</h2></div></section>
+
+<section class="gal" id="gal"><div class="pin" style="background:#12060a"><div class="gh">Six flowers. Infinite feelings.</div><div class="track" id="trk"></div></div></section>
+
+<footer id="ft"><div><h2>bloom.</h2><p>Good things grow with love.</p><small>Let your feelings bloom · BLOOM The Art of Flowers</small></div></footer>
+
+<script>
+const U=[
+{n:"Eternal Roses",t:"Love in full bloom.",c:["#590D22","#A4133C","#FFB3C1"],k:"rose"},
+{n:"Peony Dreams",t:"Softness in every petal.",c:["#B76E79","#ECA8BA","#FFF0F5"],k:"peony"},
+{n:"Golden Sunshine",t:"Send a little sunshine.",c:["#C98B19","#F8C537","#FFF1B8"],k:"sun"},
+{n:"Lavender Whisper",t:"Beauty in the quiet.",c:["#493267","#9676BA","#E8DDF5"],k:"lav"},
+{n:"Ivory Elegance",t:"Purity in every bloom.",c:["#52634B","#DCDDC9","#FFF9EE"],k:"lily"},
+{n:"Tulip Symphony",t:"Every moment deserves flowers.",c:["#D85C55","#FFA98E","#FFE5D5"],k:"tulip"}];
+const G="#52634B";
+function pet(cx,cy,n,len,w,fill,off,st){let s="";for(let i=0;i<n;i++){const a=off+i*360/n;s+=`<ellipse cx="0" cy="${-len/2}" rx="${w}" ry="${len/2}" fill="${fill}" stroke="${st||"rgba(0,0,0,.12)"}" stroke-width="1" transform="translate(${cx} ${cy}) rotate(${a})"/>`}return s}
+function flower(cx,cy,r,k,c){let rings=[];
+if(k=="rose")rings=[[5,r,r*.5,c[1],0],[5,r*.8,r*.45,c[2],36],[5,r*.6,r*.4,c[1],18],[4,r*.4,r*.32,c[2],45],[3,r*.22,r*.2,c[1],0]];
+else if(k=="peony")rings=[[9,r,r*.42,c[1],0],[8,r*.8,r*.4,c[2],20],[7,r*.6,r*.36,c[1],10],[6,r*.38,r*.3,c[2],30]];
+else if(k=="sun")rings=[[20,r*1.05,r*.16,c[1],0],[20,r*.9,r*.15,c[2],9],[1,r*.01,r*.4,"#4a2c0f",0]];
+else if(k=="lily")rings=[[6,r*1.1,r*.28,c[1],0],[6,r*.95,r*.26,c[2],30],[5,r*.35,r*.05,c[0],0]];
+else if(k=="tulip")rings=[[3,r*1.1,r*.5,c[1],-35],[3,r*1.1,r*.5,c[2],35],[1,r*1.15,r*.45,c[0],0]];
+else rings=[[8,r*.9,r*.2,c[1],0],[8,r*.7,r*.2,c[2],22]];
+let s="";rings.forEach((q,i)=>{s+=`<g class="ring" style="transform-origin:${cx}px ${cy}px">${q[0]==1&&k=="sun"?`<circle cx="${cx}" cy="${cy}" r="${q[2]}" fill="${q[3]}"/>`:pet(cx,cy,q[0],q[1],q[2],q[3],q[4])}</g>`});return s}
+function bouquet(u){const c=u.c,k=u.k;const pos=[[200,140,64],[118,200,52],[282,200,52],[66,290,42],[334,290,42]];
+let s=`<svg viewBox="0 0 400 500">`;
+pos.forEach(p=>{s+=`<path d="M200 460 Q${(p[0]+200)/2} ${(p[1]+460)/2} ${p[0]} ${p[1]}" stroke="${G}" stroke-width="6" fill="none" stroke-linecap="round"/>`});
+[[150,330,-50],[250,330,50],[110,380,-70],[290,380,70]].forEach(l=>{s+=`<ellipse cx="${l[0]}" cy="${l[1]}" rx="16" ry="48" fill="#6b8160" transform="rotate(${l[2]} ${l[0]} ${l[1]})"/>`});
+pos.forEach(p=>{if(k=="lav"){for(let j=0;j<9;j++){const y=p[1]-p[2]+j*(p[2]*.28);s+=`<ellipse cx="${p[0]-9}" cy="${y}" rx="9" ry="14" fill="${c[1]}" transform="rotate(-25 ${p[0]} ${y})"/><ellipse cx="${p[0]+9}" cy="${y+6}" rx="9" ry="14" fill="${c[2]}" transform="rotate(25 ${p[0]} ${y})"/>`}}else s+=flower(p[0],p[1],p[2],k,c)});
+s+=`<path d="M150 400 L250 400 L228 478 L172 478Z" fill="${c[2]}" opacity=".95"/><path d="M200 420 L162 405 L162 440Z M200 420 L238 405 L238 440Z" fill="${c[1]}"/><circle cx="200" cy="420" r="9" fill="#C5A46D"/></svg>`;return s}
+const $=id=>document.getElementById(id),root=document.documentElement.style;
+let i=0,busy=false,storm=0,stormT=0;
+const stage=$("stage");
+function apply(){const u=U[i];root.setProperty("--a",u.c[0]);root.setProperty("--b",u.c[1]);root.setProperty("--c",u.c[2]);stage.innerHTML=bouquet(u);$("big").textContent=u.n;$("tag").textContent=u.t;$("cnt").textContent="0"+(i+1)+" / 06";pal=u.c}
+let pal=U[0].c;apply();
+function go(d){if(busy)return;busy=true;stormT=1;
+stage.style.transform=`translate(calc(-50% + ${-d*60}vw),-50%) scale(1.5)`;stage.style.opacity=0;
+document.querySelectorAll(".fade").forEach(e=>e.style.opacity=0);
+setTimeout(()=>{i=(i+d+6)%6;apply();stage.style.transition="none";stage.style.transform=`translate(calc(-50% + ${d*60}vw),-50%) scale(.8)`;void stage.offsetWidth;stage.style.transition="";stage.style.transform="translate(-50%,-50%)";stage.style.opacity=1;document.querySelectorAll(".fade").forEach(e=>e.style.opacity="");stormT=0},650);
+setTimeout(()=>busy=false,1400)}
+$("nx").onclick=()=>go(1);$("pv").onclick=()=>go(-1);
+addEventListener("keydown",e=>{if(e.key=="ArrowRight")go(1);if(e.key=="ArrowLeft")go(-1)});
+let sx=null;const hero=$("hero");
+hero.addEventListener("pointerdown",e=>sx=e.clientX);
+addEventListener("pointerup",e=>{if(sx!==null){const dx=e.clientX-sx;if(Math.abs(dx)>50)go(dx<0?1:-1);sx=null}});
+// petals
+const cv=$("cv"),x=cv.getContext("2d");let W,H,vis=true;const P=[];
+function rs(){const r=devicePixelRatio||1;W=cv.width=hero.clientWidth*r;H=cv.height=hero.clientHeight*r}
+rs();addEventListener("resize",rs);
+const N=innerWidth<700?26:60;
+for(let j=0;j<N;j++)P.push({x:Math.random(),y:Math.random(),z:.4+Math.random()*.9,a:Math.random()*6,va:(Math.random()-.5)*.04,vy:.0006+Math.random()*.0009,ph:Math.random()*6,ci:Math.floor(Math.random()*3)});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function tick(t){requestAnimationFrame(tick);if(!vis)return;storm+=(stormT-storm)*(stormT?.12:.04);x.clearRect(0,0,W,H);
+for(const p of P){let dx=p.x-.5,dy=p.y-.5;
+if(storm>.02){const k=storm*.05;p.x=.5+dx*Math.cos(k)-dy*Math.sin(k)*H/W;p.y=.5+dx*Math.sin(k)*W/H+dy*Math.cos(k);p.a+=storm*.3}
+p.y+=p.vy*(reduce?0:1)*(1+storm*2)*p.z;p.x+=Math.sin(t/1500+p.ph)*.0003;p.a+=p.va;
+if(p.y>1.05){p.y=-.05;p.x=Math.random()}
+x.save();x.translate(p.x*W,p.y*H);x.rotate(p.a);const s=(14+p.z*22)*(1+storm*.8)*(W/1200>1?1:W/1200+.5);
+x.fillStyle=pal[p.ci];x.globalAlpha=.55+p.z*.3;x.beginPath();x.ellipse(0,0,s*.35,s,0,0,6.3);x.fill();x.restore()}}
+requestAnimationFrame(tick);
+// scroll bloom
+$("rose").innerHTML=flower(200,200,170,"rose",U[0].c);
+const rings=[...document.querySelectorAll("#rose .ring")];
+const bs=$("bs"),gal=$("gal"),trk=$("trk"),ft=$("ft"),bt=$("bt");
+U.forEach((u,n)=>{const d=document.createElement("div");d.className="panel";d.style.background=`radial-gradient(circle at 50% 60%,${u.c[1]},${u.c[0]} 70%)`;d.innerHTML=`<small>0${n+1}</small><i>${u.t}</i>${bouquet(u)}<h3>${u.n}</h3>`;trk.appendChild(d)});
+const cl=v=>Math.max(0,Math.min(1,v));
+function sc(){const vh=innerHeight;
+let r=bs.getBoundingClientRect(),p=cl(-r.top/(r.height-vh));
+rings.forEach((g,j)=>{const s=cl(p*1.6-j*.18);g.style.transform=`scale(${.05+s*.95}) rotate(${(1-s)*-40}deg)`});
+bt.style.opacity=cl((p-.6)*4);
+r=gal.getBoundingClientRect();p=cl(-r.top/(r.height-vh));trk.style.transform=`translateX(${-p*5*innerWidth}px)`;
+if(ft.getBoundingClientRect().top<vh*.6)ft.classList.add("in")}
+addEventListener("scroll",sc,{passive:true});sc();
+</script>
+</body>
+</html>
